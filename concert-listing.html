@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Concert Listing 2026 · The Edit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Poppins:wght@200;300;400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0a0908; --paper:#ece6db; --paper-dim:#b8b1a4; --paper-faint:#8a8478;
+    --champagne:#c9a961; --champagne-dim:rgba(201,169,97,.42); --hairline:rgba(201,169,97,.22);
+    --serif:'Cormorant Garamond', Georgia, serif; --sans:'Poppins', system-ui, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--ink);color:var(--paper);font-family:var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 80% at 50% -10%, rgba(201,169,97,.06), transparent 55%),radial-gradient(120% 120% at 50% 120%, rgba(201,169,97,.05), transparent 60%);}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  .topbar{position:relative;z-index:3;max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:26px 28px 0;}
+  .topbar .mark{font-family:var(--sans);font-weight:300;font-size:11px;letter-spacing:3.5px;text-transform:uppercase;color:var(--paper-faint);}
+  .topbar .rule{flex:1;height:1px;background:var(--hairline);margin:0 20px;}
+
+  .hero{position:relative;min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 28px 80px;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;filter:saturate(.85) brightness(.4);background-image:url('https://mcusercontent.com/ef9402d099265186fdcd8864a/images/a98b3fd6-329b-44a1-4310-ad0c80971683.jpg');background-color:#141210;}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,9,8,.55) 0%, rgba(10,9,8,.35) 38%, rgba(10,9,8,.95) 100%);}
+  .hero-inner{position:relative;z-index:2;max-width:780px;}
+  .kicker{display:inline-block;font-family:var(--sans);font-weight:300;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--champagne);margin-bottom:28px;}
+  .hero h1{font-weight:300;font-size:clamp(46px,8.5vw,98px);line-height:.96;letter-spacing:.5px;margin-bottom:14px;}
+  .hero .sub{font-style:italic;font-weight:300;font-size:clamp(18px,2.6vw,27px);color:var(--paper-dim);margin-bottom:30px;}
+  .hero .lede{font-weight:300;font-size:clamp(16px,1.7vw,19px);line-height:1.8;color:var(--paper-dim);max-width:600px;margin:0 auto 14px;}
+
+  section{position:relative;z-index:1;}
+  .eyebrow{font-family:var(--sans);font-weight:300;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--champagne);margin-bottom:18px;display:block;}
+
+  .entry{padding:54px 0;border-top:1px solid var(--hairline);}
+  .entry:first-of-type{border-top:none;padding-top:80px;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;}
+  .row.flip .col-media{order:2;}
+
+  .media{position:relative;display:block;overflow:hidden;border:1px solid var(--hairline);aspect-ratio:16/9;background:#141210;text-decoration:none;}
+  .media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) brightness(.78);transition:transform 1.2s ease,filter .6s ease;}
+  .media:hover img{transform:scale(1.045);filter:saturate(1) brightness(.92);}
+  .media .playbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border:1px solid var(--champagne-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--paper);background:rgba(10,9,8,.45);backdrop-filter:blur(2px);transition:all .4s ease;padding-left:3px;}
+  .media:hover .playbtn{border-color:var(--champagne);color:var(--champagne);background:rgba(10,9,8,.6);}
+  .media .yt{position:absolute;bottom:10px;right:12px;font-family:var(--sans);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--paper-faint);}
+
+  .col-info h2{font-weight:300;font-size:clamp(30px,4.4vw,46px);line-height:1.04;letter-spacing:.3px;margin:6px 0 18px;}
+  .col-info .bio{font-weight:300;font-size:clamp(16px,1.6vw,18px);line-height:1.7;color:var(--paper-dim);margin-bottom:18px;max-width:52ch;}
+  .lineup{font-weight:300;font-size:15px;line-height:1.7;color:var(--paper-faint);margin-bottom:18px;max-width:52ch;}
+  .lineup .ll, .venue .vl{font-family:var(--sans);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--champagne);display:inline-block;margin-right:8px;}
+  .venue{font-weight:300;font-size:16px;color:var(--paper-dim);margin-bottom:20px;}
+
+  .ext-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+  .ext{font-family:var(--sans);font-weight:300;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--paper-dim);text-decoration:none;border:1px solid var(--hairline);padding:9px 14px;transition:all .35s ease;}
+  .ext .up{color:var(--champagne);}
+  .ext:hover{border-color:var(--champagne);color:var(--paper);}
+
+  .ticket{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-weight:300;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--paper);text-decoration:none;padding-bottom:7px;border-bottom:1px solid var(--champagne-dim);transition:color .4s ease,border-color .4s ease;}
+  .ticket .arc{color:var(--champagne);transition:transform .4s ease;}
+  .ticket:hover{color:var(--champagne);border-color:var(--champagne);}
+  .ticket:hover .arc{transform:translateX(6px);}
+
+  .invitation{padding:110px 0 80px;text-align:center;border-top:1px solid var(--hairline);margin-top:30px;}
+  .invitation h2{font-weight:300;font-size:clamp(28px,4.4vw,44px);line-height:1.12;margin:0 auto 24px;max-width:20ch;}
+  .invitation p{font-weight:300;font-size:clamp(16px,1.6vw,19px);line-height:1.8;color:var(--paper-dim);max-width:56ch;margin:0 auto;}
+  .availability{font-family:var(--sans);font-weight:300;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--paper-faint);margin-top:30px;}
+  .signoff{margin-top:40px;}
+  .ornament{display:block;width:120px;height:1px;background:var(--champagne-dim);margin:0 auto 34px;}
+  .final-cta{display:inline-block;font-family:var(--sans);font-weight:300;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--ink);background:var(--champagne);text-decoration:none;padding:18px 40px;transition:transform .4s ease,box-shadow .4s ease;}
+  .final-cta:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(201,169,97,.18);}
+  .whisper{display:block;font-style:italic;font-size:19px;color:var(--paper-faint);margin-top:28px;}
+
+  footer{position:relative;z-index:1;border-top:1px solid var(--hairline);max-width:1080px;margin:0 auto;padding:30px 28px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  footer .mark{font-family:var(--sans);font-weight:300;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--paper-faint);}
+
+  .obs{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease;}
+  .obs.in{opacity:1;transform:none;}
+
+  @media (max-width:860px){.row{grid-template-columns:1fr;gap:24px;}.row.flip .col-media{order:0;}.entry{padding:44px 0;}}
+  @media (max-width:560px){.wrap{padding:0 22px;}.topbar{padding:20px 22px 0;}.topbar .rule{margin:0 12px;}.hero{min-height:78vh;padding:104px 22px 70px;}footer{padding:26px 22px 50px;}.ext{padding:8px 12px;}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.obs{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span class="mark">The Edit</span>
+    <span class="rule"></span>
+    <span class="mark">June</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <span class="kicker">Quintessentially · Live</span>
+      <h1>Concert Listing 2026</h1>
+      <div class="sub">A private line to the year's most sought-after stages</div>
+      <p class="lede">The most wanted seats rarely announce themselves. Access asks for time, for relationships, and for knowing exactly when to move. That part stays with us.</p>
+      <p class="lede">As a member, booking opens quietly to a curated selection of the season's defining concerts, from global names to rooms that have earned their reputation. You arrive, take your seat, and let the music take the evening.</p>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="entry wrap obs">
+      <div class="row">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=XXYlFuWEuKI" target="_blank" rel="noopener" aria-label="Watch on YouTube: The Weeknd"><img src="https://i.ytimg.com/vi/XXYlFuWEuKI/hqdefault.jpg" loading="lazy" alt="The Weeknd" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">3 July 2026</span>
+          <h2>The Weeknd</h2>
+          <p class="bio">A defining voice in contemporary pop and R&amp;B, known for a cinematic, shadowed universe brought to life in visually intense, immersive shows.</p>
+          
+          <p class="venue"><span class="vl">Venue</span> Decathlon Arena, Stade Pierre-Mauroy, France</p>
+          <div class="ext-row"><a class="ext" href="https://www.instagram.com/theweeknd/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener">Instagram <span class="up">&#8599;</span></a><a class="ext" href="https://open.spotify.com/intl-fr/artist/1Xyo4u8uXC1ZmMpatF05PJ?si=RP9-2dX4RqWEdE9_AHqweg" target="_blank" rel="noopener">Spotify <span class="up">&#8599;</span></a></div>
+          <a class="ticket" href="https://www.theweeknd.com/tour/" target="_blank" rel="noopener">Tickets <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row flip">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=KU5V5WZVcVE" target="_blank" rel="noopener" aria-label="Watch on YouTube: Bad Bunny"><img src="https://i.ytimg.com/vi/KU5V5WZVcVE/hqdefault.jpg" loading="lazy" alt="Bad Bunny" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">4 July 2026</span>
+          <h2>Bad Bunny</h2>
+          <p class="bio">A central figure on the international Latin scene who reshaped reggaeton and urban pop. His concerts arrive as cultural events with worldwide reach.</p>
+          
+          <p class="venue"><span class="vl">Venue</span> Paris La Défense Arena, France</p>
+          <div class="ext-row"><a class="ext" href="https://www.instagram.com/badbunnypr?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram <span class="up">&#8599;</span></a><a class="ext" href="https://open.spotify.com/intl-fr/artist/4q3ewBCX7sLwd24euuV69X?si=UI_u5EmsS6eFqUgTWnP1Og" target="_blank" rel="noopener">Spotify <span class="up">&#8599;</span></a></div>
+          <a class="ticket" href="https://depuertoricopalmundo.com/" target="_blank" rel="noopener">Tickets <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=lSJHMgsBtCo" target="_blank" rel="noopener" aria-label="Watch on YouTube: Rock Werchter"><img src="https://i.ytimg.com/vi/lSJHMgsBtCo/hqdefault.jpg" loading="lazy" alt="Rock Werchter" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">2 to 5 July 2026</span>
+          <h2>Rock Werchter</h2>
+          <p class="bio">One of Europe's most prestigious festivals, returning each year with an eclectic, high-profile bill.</p>
+          <p class="lineup"><span class="ll">Highlights</span> The 2026 edition brings together The Cure, Gorillaz, Twenty One Pilots, Mumford &amp; Sons and Lewis Capaldi.</p>
+          <p class="venue"><span class="vl">Venue</span> Festivalpark Werchter, Belgium</p>
+          
+          <a class="ticket" href="https://www.rockwerchter.be/fr/line-up/a-z" target="_blank" rel="noopener">Line-up &amp; tickets <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row flip">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=_d1May4XJ8Q" target="_blank" rel="noopener" aria-label="Watch on YouTube: Rock en Seine"><img src="https://i.ytimg.com/vi/_d1May4XJ8Q/hqdefault.jpg" loading="lazy" alt="Rock en Seine" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">26 to 30 August 2026</span>
+          <h2>Rock en Seine</h2>
+          <p class="bio">An iconic Parisian festival, known for curated programming that sets international headliners beside emerging talent in a storied setting.</p>
+          <p class="lineup"><span class="ll">Highlights</span> The 2026 edition features The Cure, Tyler, The Creator, Nick Cave &amp; The Bad Seeds, The Black Keys, Deftones and Interpol.</p>
+          <p class="venue"><span class="vl">Venue</span> Domaine national de Saint-Cloud, France</p>
+          
+          <a class="ticket" href="https://www.rockenseine.com/billetterie/" target="_blank" rel="noopener">Tickets <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=rjsG_WGzgTA" target="_blank" rel="noopener" aria-label="Watch on YouTube: Christophe Maé"><img src="https://i.ytimg.com/vi/rjsG_WGzgTA/hqdefault.jpg" loading="lazy" alt="Christophe Maé" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">19 to 20 November 2026</span>
+          <h2>Christophe Maé</h2>
+          <p class="bio">A familiar figure on the French scene, with a warm, accessible pop sound and concerts known for their welcoming, unifying atmosphere.</p>
+          
+          <p class="venue"><span class="vl">Venue</span> AccorHotels Arena, Paris, France</p>
+          <div class="ext-row"><a class="ext" href="https://www.instagram.com/christophemae?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram <span class="up">&#8599;</span></a><a class="ext" href="https://open.spotify.com/intl-fr/artist/7jgnJBnpZTiGnCF2Wvka2Z?si=JbvLOEn4Q_KE2jILAF-0Wg" target="_blank" rel="noopener">Spotify <span class="up">&#8599;</span></a></div>
+          <a class="ticket" href="https://www.christophe-mae.fr/index.html" target="_blank" rel="noopener">Tickets <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row flip">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=JRfuAukYTKg" target="_blank" rel="noopener" aria-label="Watch on YouTube: David Guetta"><img src="https://i.ytimg.com/vi/JRfuAukYTKg/hqdefault.jpg" loading="lazy" alt="David Guetta" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">8 August 2026</span>
+          <h2>David Guetta</h2>
+          <p class="bio">A global force in electronic music and one of the world's most successful DJs and producers, with chart-defining hits and shows built on energy, light and scale.</p>
+          
+          <p class="venue"><span class="vl">Venue</span> Zeebrugge Beach, Bruges, Belgium</p>
+          <div class="ext-row"><a class="ext" href="https://www.instagram.com/davidguetta/" target="_blank" rel="noopener">Instagram <span class="up">&#8599;</span></a><a class="ext" href="https://open.spotify.com/intl-fr/artist/1Cs0zKBU1kc0i8ypK3B9ai?si=gy7VulfTSeGmIiQ_P7TmDw" target="_blank" rel="noopener">Spotify <span class="up">&#8599;</span></a></div>
+          <a class="ticket" href="https://www.livenation.be/fr/event/david-guetta-the-monolith-tour-brugge-tickets-edp1649213" target="_blank" rel="noopener">Live Nation <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=uQFVqltOXRg" target="_blank" rel="noopener" aria-label="Watch on YouTube: Daniel Caesar"><img src="https://i.ytimg.com/vi/uQFVqltOXRg/hqdefault.jpg" loading="lazy" alt="Daniel Caesar" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">8 September 2026</span>
+          <h2>Daniel Caesar</h2>
+          <p class="bio">A Canadian singer and songwriter whose smooth blend of R&amp;B, soul and gospel, carried by an emotional, soulful voice, has earned worldwide recognition.</p>
+          
+          <p class="venue"><span class="vl">Venue</span> Forest National, Brussels, Belgium</p>
+          <div class="ext-row"><a class="ext" href="https://www.instagram.com/danielcaesar/" target="_blank" rel="noopener">Instagram <span class="up">&#8599;</span></a><a class="ext" href="https://open.spotify.com/intl-fr/artist/20wkVLutqVOYrc0kxFs7rA?si=If3BAGq3QcK5I-Yf6Wd91A" target="_blank" rel="noopener">Spotify <span class="up">&#8599;</span></a></div>
+          <a class="ticket" href="https://www.livenation.be/fr/event/daniel-caesar-son-of-spergy-tour-brussels-tickets-edp1671349" target="_blank" rel="noopener">Live Nation <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row flip">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=OorZcOzNcgE" target="_blank" rel="noopener" aria-label="Watch on YouTube: Deep Purple"><img src="https://i.ytimg.com/vi/OorZcOzNcgE/hqdefault.jpg" loading="lazy" alt="Deep Purple" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">23 October 2026</span>
+          <h2>Deep Purple</h2>
+          <p class="bio">A legendary British band and one of the pioneers of hard rock. Behind anthems such as Smoke on the Water, they still draw audiences worldwide with powerful live performances.</p>
+          
+          <p class="venue"><span class="vl">Venue</span> Forest National, Brussels, Belgium</p>
+          <div class="ext-row"><a class="ext" href="https://www.instagram.com/deeppurple_official/" target="_blank" rel="noopener">Instagram <span class="up">&#8599;</span></a><a class="ext" href="https://open.spotify.com/intl-fr/artist/568ZhdwyaiCyOGJRtNYhWf?si=t68ulqnhRY2yRQIaiVbMkg" target="_blank" rel="noopener">Spotify <span class="up">&#8599;</span></a></div>
+          <a class="ticket" href="https://www.livenation.be/fr/deep-purple-tickets-adp3790" target="_blank" rel="noopener">Live Nation <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=NJsa6-y4sDs" target="_blank" rel="noopener" aria-label="Watch on YouTube: Celine Dion"><img src="https://i.ytimg.com/vi/NJsa6-y4sDs/hqdefault.jpg" loading="lazy" alt="Celine Dion" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">September 2026 to May 2027</span>
+          <h2>Celine Dion</h2>
+          <p class="bio">One of the best-selling artists of all time, renowned for a powerful voice and a timeless repertoire. Her performances carry the emotional weight that made her a global icon.</p>
+          
+          <p class="venue"><span class="vl">Venue</span> Paris La Défense Arena, Paris, France</p>
+          <div class="ext-row"><a class="ext" href="https://www.instagram.com/celinedion/" target="_blank" rel="noopener">Instagram <span class="up">&#8599;</span></a><a class="ext" href="https://open.spotify.com/intl-fr/artist/4S9EykWXhStSc15wEx8QFK?si=B3MLR-YFSWS6VRa3UHphwA" target="_blank" rel="noopener">Spotify <span class="up">&#8599;</span></a><a class="ext" href="https://paris.celinedion.com/?lang=fr" target="_blank" rel="noopener">Website <span class="up">&#8599;</span></a></div>
+          <a class="ticket" href="https://www.parisladefense-arena.com/evenement/celine-dion-2027-fr/" target="_blank" rel="noopener">Paris La Défense Arena <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row flip">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=7CGKeID7nRc" target="_blank" rel="noopener" aria-label="Watch on YouTube: GIMS"><img src="https://i.ytimg.com/vi/7CGKeID7nRc/hqdefault.jpg" loading="lazy" alt="GIMS" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">December 2026</span>
+          <h2>GIMS</h2>
+          <p class="bio">A French singer, rapper and songwriter with an unmistakable voice and a long run of hits. Moving between pop, rap and urban music, he is among the biggest French-speaking artists in the world.</p>
+          
+          <p class="venue"><span class="vl">Venue</span> Paris La Défense Arena, Paris, France</p>
+          <div class="ext-row"><a class="ext" href="https://www.instagram.com/gims/" target="_blank" rel="noopener">Instagram <span class="up">&#8599;</span></a><a class="ext" href="https://open.spotify.com/intl-fr/artist/0GOx72r5AAEKRGQFn3xqXK?si=y0ioW5qbRQO3uckxSNK5Sw" target="_blank" rel="noopener">Spotify <span class="up">&#8599;</span></a></div>
+          <a class="ticket" href="https://www.ticketmaster.fr/en/manifestation/gims-ticket/idmanif/645637" target="_blank" rel="noopener">Ticketmaster <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=2bjk26RwjyU" target="_blank" rel="noopener" aria-label="Watch on YouTube: Orelsan"><img src="https://i.ytimg.com/vi/2bjk26RwjyU/hqdefault.jpg" loading="lazy" alt="Orelsan" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">9 to 28 December 2026</span>
+          <h2>Orelsan</h2>
+          <p class="bio">One of the most influential French rappers of his generation, known for sharp writing and storytelling. His shows are recognised for their energy and immersive production.</p>
+          
+          <p class="venue"><span class="vl">Venue</span> Accor Arena, Paris, France</p>
+          <div class="ext-row"><a class="ext" href="https://www.instagram.com/orelsan/" target="_blank" rel="noopener">Instagram <span class="up">&#8599;</span></a><a class="ext" href="https://open.spotify.com/intl-fr/artist/4FpJcNgOvIpSBeJgRg3OfN?si=aqzlZJZiTXSr9WvN1-__OQ" target="_blank" rel="noopener">Spotify <span class="up">&#8599;</span></a></div>
+          <a class="ticket" href="https://www.ticketmaster.fr/en/manifestation/orelsan-ticket/idmanif/636763" target="_blank" rel="noopener">Ticketmaster <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row flip">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=mUTsvbridvM" target="_blank" rel="noopener" aria-label="Watch on YouTube: Tayc"><img src="https://i.ytimg.com/vi/mUTsvbridvM/hqdefault.jpg" loading="lazy" alt="Tayc" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">March to April 2027</span>
+          <h2>Tayc</h2>
+          <p class="bio">A French singer, songwriter and performer with a distinctive blend of Afrobeat, R&amp;B and contemporary pop. His smooth vocals and emotional songs place him among the leading names of the French-speaking scene.</p>
+          
+          <p class="venue"><span class="vl">Venue</span> Accor Arena, Paris, France</p>
+          <div class="ext-row"><a class="ext" href="https://www.instagram.com/tayc/" target="_blank" rel="noopener">Instagram <span class="up">&#8599;</span></a><a class="ext" href="https://open.spotify.com/intl-fr/artist/7gU9VyFRN3JWPJ5oHOil60?si=6LtRqfSiSW6lZduTSJirXg" target="_blank" rel="noopener">Spotify <span class="up">&#8599;</span></a></div>
+          <a class="ticket" href="https://www.ticketmaster.fr/en/artiste/tayc/idartiste/27253" target="_blank" rel="noopener">Ticketmaster <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry wrap obs">
+      <div class="row">
+        <div class="col-media"><a class="media" href="https://www.youtube.com/watch?v=NSJHb3rcDf0" target="_blank" rel="noopener" aria-label="Watch on YouTube: Forever, The Best Show About the King of Pop"><img src="https://i.ytimg.com/vi/NSJHb3rcDf0/hqdefault.jpg" loading="lazy" alt="Forever, The Best Show About the King of Pop" /><span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt">YouTube</span></a></div>
+        <div class="col-info">
+          <span class="eyebrow">January 2027</span>
+          <h2>Forever, The Best Show About the King of Pop</h2>
+          <p class="bio">A tribute show celebrating the music and legacy of Michael Jackson. Performers, dancers and musicians recreate the greatest hits and the iconic stage moments of the King of Pop.</p>
+          
+          <p class="venue"><span class="vl">Venue</span> Palais des Congrès, Paris, France</p>
+          <div class="ext-row"><a class="ext" href="https://www.instagram.com/forever_kingofpop/" target="_blank" rel="noopener">Instagram <span class="up">&#8599;</span></a><a class="ext" href="https://open.spotify.com/intl-fr/artist/3fMbdgg4jU18AjLCKBhRSm?si=-SeI-j-ORH2yNCBSEBMQ6A" target="_blank" rel="noopener">Spotify (Michael Jackson) <span class="up">&#8599;</span></a><a class="ext" href="https://foreverkingofpop.net/en/" target="_blank" rel="noopener">Website <span class="up">&#8599;</span></a></div>
+          <a class="ticket" href="https://www.ticketmaster.fr/en/artiste/forever-tribute-to-michael-jackson/idartiste/59630" target="_blank" rel="noopener">Ticketmaster <span class="arc">&#10230;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="invitation wrap obs">
+    <span class="eyebrow">The Invitation</span>
+    <h2>Tell us which night is yours</h2>
+    <p>From a single seat to a private box, we arrange the evening around you, and keep every detail on our side. Simply name the artist, the city, the date.</p>
+    <p class="availability">Access is subject to availability at the time of request</p>
+    <div class="signoff">
+      <span class="ornament"></span>
+      <a class="final-cta" href="mailto:qbenelux@Quintessentially.com?subject=Concert%20Listing%202026%3A%20availability%20request">Check availability</a>
+      <span class="whisper">Every detail, arranged around you.</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mark">Quintessentially · The Concert Edit</span>
+    <span class="mark">The Edit · June</span>
+  </footer>
+
+  <script>
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.14});
+    document.querySelectorAll('.obs').forEach(function(el){io.observe(el);});
+  </script>
+</body>
+</html>
